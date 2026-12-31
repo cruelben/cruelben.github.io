@@ -1,0 +1,33 @@
+PROMPT DI RIAVVIO — Cruelben Digital Corner (D:\lab_codes\io)
+Aggiornato: 2026-12-31 | File unico: index.html
+
+1. OBIETTIVO DEL PROGETTO
+Pagina "biglietto da visita" di Bruno "Cruelben" Benevolo, in un unico file HTML (HTML + CSS + JavaScript inline, nessuna libreria, nessuna build, nessun server). Funziona da file:// o su GitHub Pages, anche da smartphone (layout stretto max 640px).
+- In alto: link al profilo GitHub con mini avatar e la scritta "CRUELBEN / DIGITAL CORNER".
+- Al centro: scena pixel art 160x120 su canvas (scalata con image-rendering: pixelated), stile anni '80: personaggio calvo con occhiali spessi e barba bianca corta, seduto alla scrivania che digita su una tastiera davanti a un vecchio monitor CRT beige; sullo sfondo tramonto a fasce con sole a strisce, stelle, pavimento a griglia neon che scorre; elementi Tron (torre MCP con occhio rosso pulsante, 2 Recognizer che volano, 2 Light Cycle con scia, Bit giallo fluttuante) e 3 pezzi di Tetris piccoli e lontani che cadono piano.
+- Sotto la scena: pulsante verde grande e luminoso "Continue to GitHub ➜" con la scritta "Click to open my GitHub profile". Al clic (o clic sul canvas, o Invio/Spazio) cambia in "Opening GitHub…" e porta a https://github.com/cruelben dopo 0,45 s.
+- In fondo: riga centrata "© 2026 Bruno “Cruelben” Benevolo a boomer" dove il © è sostituito da un Pac-Man giallo pixel art che attraversa la scritta mangiando le lettere, inseguito da 4 fantasmini (rosso, rosa, ciano, arancione).
+
+2. ARCHITETTURA E STRUTTURA (tutto in io/index.html)
+- CSS: tema verde scuro, griglia di sfondo, cornice scena 4/3 (.scene-frame, max 560px), pulsante .cta con animazione ctaPulse, footer .pac-line con canvas .pac e .ghost (16x16, position absolute), media query max-width 760px, prefers-reduced-motion solo per animazioni CSS.
+- Primo script (scena): helper px(x,y,w,h,c) con fillRect su pixel interi; loop requestAnimationFrame con contatore frame.
+  - drawBackground(): 7 fasce cielo viola-rosa, 30 stelle lampeggianti, sole a strisce (centro 80,47 raggio 18), linea orizzonte rosa y=65, pavimento a griglia y=66..120 con linee verticali ciano prospettiche e linee orizzontali magenta che scorrono.
+  - drawTron(): drawTetris() (3 tetromini 1px per cella, colori spenti, cadono fino a y=63), drawMCP() (torre a gradoni y=36..66 con occhio rosso pulsante), drawBit(), 2 Recognizer (arco 27x11, bordi ciano/viola, luci rosse lampeggianti; il viola passa dietro il personaggio), 2 Light Cycle con scia (ciano verso destra y=70, arancione verso sinistra y=74).
+  - tickCode() + drawMonitor(): righe di finto codice come blocchi di pixel (CODE = 7 righe), digitate blocco per blocco ogni 4 frame, pausa 16 frame a fine riga, max 6 righe visibili, cursore a blocco lampeggiante. Monitor beige CRT x=94..134 y=58..88.
+  - drawCharacter(): testa CALVA con riflesso, occhiali rettangolari spessi con lenti tinte e riflesso, pupille che si spostano ogni 80 frame, battito di ciglia ogni 250 frame, glint sulle lenti ogni 320 frame, naso, sorriso, barba corta grigia/bianca su mento e mascella, felpa verde con lacci neon, leggero bob della testa, mani che si alternano sulla tastiera (tasto illuminato), tazza rosa con vapore, scrivania.
+  - Ordine in draw(): drawBackground() -> drawTron() -> tickCode() -> drawCharacter().
+- Secondo script (footer Pac-Man): costruisce uno span per ogni carattere di "2026 Bruno “Cruelben” Benevolo a boomer" dentro #pacText; Pac-Man 16x16 disegnato pixel per pixel con bocca che si apre/chiude; stati idle (1,1s fermo a sinistra) -> run (70 px/s verso destra) -> caught (0,7s in fondo) -> wait (0,9s) -> reset; le lettere diventano visibility:hidden quando x+13 supera il centro della lettera; 4 fantasmi creati a runtime (offset 20/34/48/62 px) con coda ondulata e pupille blu, visibili solo durante run/caught, si avvicinano in caught. prefers-reduced-motion IGNORATO qui (l'animazione deve partire sempre).
+- Accessibilità: #pacLine ha role="img" e aria-label con il testo completo; canvas scena role="button" tabindex="0" con tastiera.
+
+3. SCELTE TECNICHE, VINCOLI E BUG RISOLTI
+- NIENTE VOCE: la vecchia versione con speechSynthesis e pulsante "Talk with me" è stata eliminata. Non reintrodurre sintesi vocale se non richiesto.
+- Il personaggio è CALVO (capelli rimossi su richiesta); la barba bianca corta sotto DEVE restare.
+- La scena è sostituzione completa del vecchio volto wireframe galleggiante: non tornare a quel concept.
+- Testo footer: solo "© 2026 Bruno “Cruelben” Benevolo a boomer", centrato su desktop e mobile. L'anno 2026 è fisso nella stringa `full` del secondo script (lo span #year è stato rimosso).
+- Bug risolto Pac-Man fermo: il codice usciva subito se matchMedia('(prefers-reduced-motion: reduce)') era attivo. Rimosso il controllo: ora si muove sempre.
+- Nota verifica: nell'anteprima nascosta requestAnimationFrame è in pausa, quindi gli screenshot sono foto ferme e non provano il movimento. Per testare la logica simulare frame con MessageChannel e tempo finto (già fatto: dopo ~4,5s simulati Pac-Man a 234px, 4 fantasmi visibili, 35 lettere nascoste). Controllare sempre la sintassi con node --check estraendo gli script inline.
+- Modifiche solo in io/index.html; nessun'altra dipendenza esterna oltre all'avatar GitHub e alla favicon.
+
+4. COSA RESTA DA FARE
+- Nessun lavoro aperto obbligatorio: il file è considerato finito dall'utente.
+- Miglioramenti opzionali: anno automatico con new Date().getFullYear() al posto del 2026 fisso; normalizzare le animazioni con deltaTime reale invece del conteggio frame.
