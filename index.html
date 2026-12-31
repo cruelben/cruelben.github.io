@@ -3,45 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07110e">
+<meta name="theme-color" content="#070d18">
 <meta name="description" content="Cruelben — Bruno's corner of the internet. COBOL survivor, cryptography systems and technology enthusiast.">
 <title>Cruelben | Digital Corner</title>
 <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/44285318?s=60&v=4">
 <style>
-:root{--green:#00ff9d;--green2:#7dffc6}
+:root{--green:#2de2e6;--green2:#98f8ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:#eefbf4;background:radial-gradient(ellipse at 50% 0%,#123628 0%,#091711 43%,#050a08 100%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,255,157,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,157,.035) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-.glow{position:fixed;width:460px;height:460px;border-radius:50%;background:rgba(0,255,157,.08);filter:blur(100px);top:10%;left:calc(50% - 230px);pointer-events:none}
+body{margin:0;min-height:100vh;color:#eef9ff;background:radial-gradient(ellipse at 50% 0%,#102a45 0%,#08111f 43%,#04070e 100%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:32px 16px;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(45,226,230,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(45,226,230,.04) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+.glow{position:fixed;width:460px;height:460px;border-radius:50%;background:rgba(45,226,230,.10);filter:blur(100px);top:10%;left:calc(50% - 230px);pointer-events:none}
 .page{position:relative;width:min(100%,640px);z-index:1}
 
 .topbar{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;text-decoration:none;width:fit-content;transition:transform .25s}
 .topbar:hover{transform:translateY(-1px)}
 .brand{font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:800;white-space:nowrap}
-.brand span{color:#e9fff4}
-.avatar-mini{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--green);box-shadow:0 0 20px rgba(0,255,157,.22);flex-shrink:0}
+.brand span{color:#e9f9ff}
+.avatar-mini{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--green);box-shadow:0 0 20px rgba(45,226,230,.24);flex-shrink:0}
 
 .stage{display:flex;flex-direction:column;align-items:center;width:100%}
-.scene-frame{position:relative;width:min(100%,560px);aspect-ratio:4/3;border:1px solid rgba(0,255,157,.3);border-radius:18px;overflow:hidden;background:#0a0a1e;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 0 42px rgba(0,255,157,.08)}
+.scene-frame{position:relative;width:min(100%,560px);aspect-ratio:4/3;border:1px solid rgba(45,226,230,.34);border-radius:18px;overflow:hidden;background:#0a0a1e;box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 0 42px rgba(45,226,230,.10)}
 .scene-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,.10) 4px)}
 #scene{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;cursor:pointer;touch-action:manipulation;outline:none}
 #scene:focus-visible{outline:2px solid var(--green);outline-offset:-6px}
 
-.cta{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#04170f;background:linear-gradient(180deg,#7dffc6 0%,#00ff9d 55%,#00d985 100%);box-shadow:0 0 0 1px rgba(125,255,198,.7) inset,0 0 30px rgba(0,255,157,.45),0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s,filter .2s;animation:ctaPulse 2.4s ease-in-out infinite}
-.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(125,255,198,.9) inset,0 0 46px rgba(0,255,157,.7),0 14px 34px rgba(0,0,0,.4);filter:brightness(1.06)}
+.cta{margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border:0;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#04131c;background:linear-gradient(180deg,#98f8ff 0%,#2de2e6 55%,#00b8d4 100%);box-shadow:0 0 0 1px rgba(152,248,255,.75) inset,0 0 30px rgba(45,226,230,.45),0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s,filter .2s;animation:ctaPulse 2.4s ease-in-out infinite}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(152,248,255,.95) inset,0 0 46px rgba(45,226,230,.7),0 14px 34px rgba(0,0,0,.4);filter:brightness(1.06)}
 .cta:active{transform:translateY(0) scale(.98)}
-.cta:focus-visible{outline:2px solid #e9fff4;outline-offset:4px}
+.cta:focus-visible{outline:2px solid #e9f9ff;outline-offset:4px}
 .cta:disabled{cursor:wait;opacity:.85;animation:none}
 .cta .cta-icon{font-size:1.15rem;line-height:1}
-.cta-hint{margin-top:10px;color:#7fa08e;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-align:center}
-@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 1px rgba(125,255,198,.7) inset,0 0 30px rgba(0,255,157,.45),0 10px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 1px rgba(125,255,198,.9) inset,0 0 46px rgba(0,255,157,.65),0 10px 30px rgba(0,0,0,.35)}}
+.cta-hint{margin-top:10px;color:#7ca2b8;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 1px rgba(152,248,255,.75) inset,0 0 30px rgba(45,226,230,.45),0 10px 30px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 1px rgba(152,248,255,.95) inset,0 0 46px rgba(45,226,230,.65),0 10px 30px rgba(0,0,0,.35)}}
 
-.footer{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 4px 0;color:#6f8a7a;font-size:.76rem;letter-spacing:.04em}
+.footer{display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 4px 0;color:#6d8a9e;font-size:.76rem;letter-spacing:.04em}
 .pac-line{position:relative;display:inline-block;padding-left:22px;white-space:nowrap}
 .pac,.ghost{position:absolute;left:0;top:50%;margin-top:-8px;width:16px;height:16px;display:block;image-rendering:pixelated}
 .pac-text{display:inline-block;white-space:pre}
-.footer a{color:#9fc8b1;text-decoration:none}
+.footer a{color:#9cc8de;text-decoration:none}
 .footer a:hover{color:var(--green)}
 @media(max-width:760px){
   body{padding:16px 12px}
@@ -61,7 +61,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 <main class="page">
   <a class="topbar" href="https://github.com/cruelben" target="_blank" rel="noopener noreferrer" aria-label="Open Cruelben's GitHub profile">
     <img class="avatar-mini" src="https://avatars.githubusercontent.com/u/44285318?v=4" alt="Bruno's GitHub profile picture">
-    <div class="brand">CRUEL<span>BEN</span> <span style="color:#729282">/ DIGITAL CORNER</span></div>
+    <div class="brand">CRUEL<span>BEN</span> <span style="color:#7298b0">/ DIGITAL CORNER</span></div>
   </a>
 
   <div class="stage">
@@ -264,10 +264,17 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   // Character: Bruno in pixel art (occhiali, barba corta, felpa)
   // ------------------------------------------------------------
   function drawCharacter(){
+    ctx.save();
+    ctx.translate(80, 68);
+    ctx.scale(1.18, 1.18);
+    ctx.translate(-74, -66);
+
     const bob = Math.sin(frame * 0.05) > 0.55 ? -1 : 0;
-    const typingStep = (frame % 12 < 6) ? 0 : 1;
-    const loff = typingStep === 0 ? -1 : 0;
-    const roff = typingStep === 1 ? -1 : 0;
+    const isTypingActive = pauseTimer <= 0;
+    const lFinger = isTypingActive ? (Math.floor(frame / 4) % 3) : -1;
+    const rFinger = isTypingActive ? (Math.floor((frame + 2) / 5) % 3) : -1;
+    const lShift = isTypingActive ? [0, 1, 0, -1][Math.floor(frame / 17) % 4] : 0;
+    const rShift = isTypingActive ? [0, 1, 2, 1][Math.floor(frame / 21) % 4] : 0;
 
     // torso / hoodie
     px(49, 65 + bob, 22, 5, '#0d3b2d');
@@ -360,20 +367,30 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       px(50 + k * 4, 89, 2, 1, '#6b6457');
       px(52 + k * 4, 90, 2, 1, '#6b6457');
     }
-    // pressed key highlight follows the typing hands
-    if (typingStep === 0) px(56, 89, 2, 1, '#00ff9d');
-    else px(64, 90, 2, 1, '#00ff9d');
+    // pressed key highlight follows the active fingers
+    if (lFinger >= 0) px(53 + lShift + lFinger * 2, 89, 2, 1, '#00ff9d');
+    if (rFinger >= 0) px(62 + rShift + rFinger * 2, 90, 2, 1, '#00ff9d');
 
     // arms + hands on the keyboard
     px(40, 76, 7, 10, '#0d3b2d');
     px(40, 82, 14, 5, '#0d3b2d');
     px(51, 82, 3, 5, '#12513d');
-    px(53, 83 + loff, 6, 5, '#f2b98a');
+    const lx = 53 + lShift;
+    px(lx, 84, 6, 3, '#f2b98a');
+    px(lx + 1, 83, 4, 1, '#ffd4ad');
+    for (let d = 0; d < 3; d++){
+      px(lx + d * 2, 87 + (lFinger === d ? 1 : 0), 1, 2, '#e2a678');
+    }
 
     px(73, 76, 7, 10, '#0d3b2d');
     px(66, 82, 14, 5, '#0d3b2d');
     px(66, 82, 3, 5, '#12513d');
-    px(61, 83 + roff, 6, 5, '#f2b98a');
+    const rx = 62 + rShift;
+    px(rx, 84, 6, 3, '#f2b98a');
+    px(rx + 1, 83, 4, 1, '#ffd4ad');
+    for (let d = 0; d < 3; d++){
+      px(rx + d * 2, 87 + (rFinger === d ? 1 : 0), 1, 2, '#e2a678');
+    }
 
     // retro CRT monitor
     drawMonitor();
@@ -393,6 +410,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
         px(sx, sy, 1, 1, ph < 0.5 ? '#ffd6e7' : '#b08fb5');
       }
     }
+    ctx.restore();
   }
 
   // ------------------------------------------------------------
