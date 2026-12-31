@@ -94,6 +94,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 
   let frame = 0;
   let redirecting = false;
+  let exitStart = 0;
 
   function px(x, y, w, h, c){
     ctx.fillStyle = c;
@@ -211,7 +212,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     }
   }
 
-  function drawMonitor(){
+  function drawMonitor(exitMs){
     // stand
     px(108, 88, 12, 4, '#b3a488');
     px(102, 91, 24, 1, '#9c8f76');
@@ -224,8 +225,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     px(97, 61, 34, 22, '#8a7f6a');
     px(98, 62, 32, 20, '#04120c');
     // power led + slot
-    px(100, 84, 2, 1, '#00ff9d');
+    const crtOff = exitMs >= 450;
+    px(100, 84, 2, 1, crtOff ? '#263830' : '#00ff9d');
     px(116, 84, 10, 1, '#8a7f6a');
+
+    if (crtOff){
+      if (exitMs < 720){
+        const p = (exitMs - 450) / 270;
+        const h = Math.max(1, Math.round((1 - p) * 10));
+        px(99, 72 - Math.floor(h / 2), 30, h, '#98f8ff');
+      } else if (exitMs < 880){
+        px(113, 71, 3, 2, '#ffffff');
+      }
+      return;
+    }
 
     // fake text lines
     const rows = [];
@@ -263,14 +276,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   // ------------------------------------------------------------
   // Character: Bruno in pixel art (occhiali, barba corta, felpa)
   // ------------------------------------------------------------
-  function drawCharacter(){
+  function drawCharacter(exitMs){
     ctx.save();
     ctx.translate(80, 68);
     ctx.scale(1.18, 1.18);
     ctx.translate(-74, -66);
 
     const bob = Math.sin(frame * 0.05) > 0.55 ? -1 : 0;
-    const isTypingActive = pauseTimer <= 0;
+    const isTypingActive = !redirecting && pauseTimer <= 0;
     const lFinger = isTypingActive ? (Math.floor(frame / 4) % 3) : -1;
     const rFinger = isTypingActive ? (Math.floor((frame + 2) / 5) % 3) : -1;
     const lShift = isTypingActive ? [0, 1, 0, -1][Math.floor(frame / 17) % 4] : 0;
@@ -333,8 +346,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     px(69, hy + 7, 2, 1, '#c9fff1');
 
     // eyes: blink + small look around
-    const blink = (frame % 250) < 7;
-    const look = [-1, 0, 1, 0][Math.floor(frame / 80) % 4];
+    const blink = !redirecting && (frame % 250) < 7;
+    const look = redirecting ? 0 : [-1, 0, 1, 0][Math.floor(frame / 80) % 4];
     if (blink){
       px(51, hy + 9, 4, 1, '#0a1512');
       px(65, hy + 9, 4, 1, '#0a1512');
@@ -352,12 +365,21 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       }
     }
 
+    // legs & chair under the desk
+    px(50, 96, 9, 16, '#1b273d');
+    px(61, 96, 9, 16, '#1b273d');
+    px(50, 96, 9, 2, '#111827');
+    px(61, 96, 9, 2, '#111827');
+    px(59, 96, 2, 14, '#111827');
+    px(58, 108, 4, 7, '#2a1e3d');
+    px(51, 114, 18, 2, '#3a2a54');
+
     // desk (in front of torso)
     px(12, 92, 136, 5, '#3a2350');
     px(12, 92, 136, 1, '#ff7ab0');
     px(12, 97, 136, 1, '#241536');
-    px(18, 97, 5, 23, '#241536');
-    px(137, 97, 5, 23, '#241536');
+    px(24, 97, 5, 23, '#241536');
+    px(131, 97, 5, 23, '#241536');
 
     // keyboard on the desk
     px(48, 88, 42, 4, '#cfc7b4');
@@ -371,15 +393,26 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     if (lFinger >= 0) px(53 + lShift + lFinger * 2, 89, 2, 1, '#00ff9d');
     if (rFinger >= 0) px(62 + rShift + rFinger * 2, 90, 2, 1, '#00ff9d');
 
-    // arms + hands on the keyboard
-    px(40, 76, 7, 10, '#0d3b2d');
-    px(40, 82, 14, 5, '#0d3b2d');
-    px(51, 82, 3, 5, '#12513d');
-    const lx = 53 + lShift;
-    px(lx, 84, 6, 3, '#f2b98a');
-    px(lx + 1, 83, 4, 1, '#ffd4ad');
-    for (let d = 0; d < 3; d++){
-      px(lx + d * 2, 87 + (lFinger === d ? 1 : 0), 1, 2, '#e2a678');
+    // arms + hands on the keyboard (left hand waves on exit)
+    if (redirecting){
+      const wave = Math.round(Math.sin(exitMs * 0.022) * 2);
+      px(39, 71 + bob, 6, 9, '#0d3b2d');
+      px(35, 62 + bob, 5, 11, '#0d3b2d');
+      px(35, 59 + bob, 5, 3, '#12513d');
+      px(34 + wave, 53 + bob, 6, 6, '#f2b98a');
+      px(34 + wave, 51 + bob, 1, 2, '#f2b98a');
+      px(36 + wave, 51 + bob, 1, 2, '#f2b98a');
+      px(38 + wave, 51 + bob, 1, 2, '#f2b98a');
+    } else {
+      px(40, 76, 7, 10, '#0d3b2d');
+      px(40, 82, 14, 5, '#0d3b2d');
+      px(51, 82, 3, 5, '#12513d');
+      const lx = 53 + lShift;
+      px(lx, 84, 6, 3, '#f2b98a');
+      px(lx + 1, 83, 4, 1, '#ffd4ad');
+      for (let d = 0; d < 3; d++){
+        px(lx + d * 2, 87 + (lFinger === d ? 1 : 0), 1, 2, '#e2a678');
+      }
     }
 
     px(73, 76, 7, 10, '#0d3b2d');
@@ -393,7 +426,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     }
 
     // retro CRT monitor
-    drawMonitor();
+    drawMonitor(exitMs);
 
     // pink mug + steam
     px(20, 84, 7, 8, '#ff4f8b');
@@ -536,21 +569,66 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   }
 
   function draw(){
+    const exitMs = redirecting ? (performance.now() - exitStart) : 0;
     ctx.clearRect(0, 0, W, H);
     drawBackground();
     drawTron();
-    tickCode();
-    drawCharacter();
+    if (!redirecting) tickCode();
+    drawCharacter(exitMs);
+    if (exitMs >= 900){
+      const fade = Math.min(0.88, (exitMs - 900) / 250 * 0.88);
+      ctx.fillStyle = `rgba(4, 7, 14, ${fade.toFixed(2)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
     frame++;
     requestAnimationFrame(draw);
+  }
+
+  function playCrtOffSound(ac){
+    if (!ac) return;
+    try {
+      const t = ac.currentTime + 0.45;
+      // piccolo bump di spegnimento
+      const osc1 = ac.createOscillator();
+      const g1 = ac.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(140, t);
+      osc1.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.linearRampToValueAtTime(0.06, t + 0.01);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      osc1.connect(g1); g1.connect(ac.destination);
+      osc1.start(t); osc1.stop(t + 0.15);
+
+      // leggerissimo fischio CRT discendente
+      const osc2 = ac.createOscillator();
+      const g2 = ac.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(950, t);
+      osc2.frequency.exponentialRampToValueAtTime(180, t + 0.18);
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.linearRampToValueAtTime(0.022, t + 0.01);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.20);
+      osc2.connect(g2); g2.connect(ac.destination);
+      osc2.start(t); osc2.stop(t + 0.21);
+    } catch (e) {}
   }
 
   function goToGitHub(){
     if (redirecting) return;
     redirecting = true;
+    exitStart = performance.now();
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        const ac = new AC();
+        if (ac.state === 'suspended') ac.resume();
+        playCrtOffSound(ac);
+      }
+    } catch (e) {}
     proceedText.textContent = 'Opening GitHub…';
     proceedBtn.disabled = true;
-    setTimeout(() => { window.location.href = GITHUB_URL; }, 450);
+    setTimeout(() => { window.location.href = GITHUB_URL; }, 1150);
   }
 
   canvas.addEventListener('click', goToGitHub);
